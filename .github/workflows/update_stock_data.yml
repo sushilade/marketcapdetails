@@ -1,11 +1,13 @@
 name: Update Stock Data
 
-# Force re-evaluation of cron schedule
+# Automatic runs happen ONLY via repository_dispatch below:
+# the external cron sends event_type=update-stock-data at
+# 6:00 PM IST (12:30 UTC) Monday-Friday, exactly on time.
+# Do NOT add a `schedule:` cron here: GitHub delays/scatters scheduled
+# runs by hours, so having both triggers caused a second run at a
+# random time of day (in addition to the correct 6:00 PM run).
 
 on:
-  schedule:
-    # Run at 6:00 PM IST (12:30 PM UTC) Monday-Friday
-    - cron: '30 12 * * 1-5'
   workflow_dispatch:
   repository_dispatch:
     types:
