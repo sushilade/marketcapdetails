@@ -4710,7 +4710,21 @@ function showMarketCapTrend() {{
   }});
 }}
 
+// ---- CURRENT TIME (IST, live clock) ----
+function updateCurrentTime() {{
+  const el = document.getElementById('currentTime');
+  if (el) {{
+    el.textContent = new Date().toLocaleString('en-IN', {{
+      timeZone: 'Asia/Kolkata',
+      weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+    }}) + ' IST';
+  }}
+}}
+
 document.addEventListener('DOMContentLoaded', function() {{
+  updateCurrentTime();
+  setInterval(updateCurrentTime, 1000);
   applyColorFormatting();
   loadStockList();
   updateChart('', '');
@@ -4734,9 +4748,12 @@ document.addEventListener('DOMContentLoaded', function() {{
 }});
 </script>
 
+<div style="text-align: center; padding: 20px; color: var(--text-light); font-size: 0.95rem;">
+  Current Time (IST): <span id="currentTime" style="font-weight: 700; color: var(--primary);">-</span>
+</div>
+
 </body>
 </html>
-"1"
 """
 
 with open("index.html", "w", encoding="utf-8") as f:
