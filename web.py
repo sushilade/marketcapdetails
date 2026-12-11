@@ -1,6 +1,9 @@
 import pandas as pd
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import re
+
+IST = timezone(timedelta(hours=5, minutes=30))
+updated_time = datetime.now(IST).strftime("%d %b %Y, %I:%M:%S %p IST")
 
 # Load your Excel file
 excel_file = "Stcapmark.xlsx"  # Ensure this file exists
@@ -924,7 +927,7 @@ html_content = f"""<!DOCTYPE html>
     <div class="stat-card">
       <div style="font-size: 1.8rem; margin-bottom: 8px; opacity: 0.9;"><i class="fas fa-clock"></i></div>
       <div class="stat-label">LAST UPDATED</div>
-      <div class="stat-value" id="lastUpdated">{datetime.now().strftime('%Y-%m-%d')}</div>
+      <div class="stat-value" id="lastUpdated">{datetime.now(IST).strftime('%Y-%m-%d')}</div>
       <div class="stat-desc">Data freshness</div>
     </div>
   </div>
@@ -4710,21 +4713,7 @@ function showMarketCapTrend() {{
   }});
 }}
 
-// ---- CURRENT TIME (IST, live clock) ----
-function updateCurrentTime() {{
-  const el = document.getElementById('currentTime');
-  if (el) {{
-    el.textContent = new Date().toLocaleString('en-IN', {{
-      timeZone: 'Asia/Kolkata',
-      weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
-    }}) + ' IST';
-  }}
-}}
-
 document.addEventListener('DOMContentLoaded', function() {{
-  updateCurrentTime();
-  setInterval(updateCurrentTime, 1000);
   applyColorFormatting();
   loadStockList();
   updateChart('', '');
@@ -4749,7 +4738,7 @@ document.addEventListener('DOMContentLoaded', function() {{
 </script>
 
 <div style="text-align: center; padding: 20px; color: var(--text-light); font-size: 0.95rem;">
-  Current Time (IST): <span id="currentTime" style="font-weight: 700; color: var(--primary);">-</span>
+  Updated Time: <span style="font-weight: 700; color: var(--primary);">{updated_time}</span>
 </div>
 
 </body>
